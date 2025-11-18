@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Гейміфікація в освіті</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .progress-bar {
+            width: 300px;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        nav {
+            background: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #764ba2, #667eea);
+            box-shadow: 0 4px 12px rgba(118, 75, 162, 0.4);
+        }
+
+        .page {
+            display: none;
+            background: white;
+            margin: 30px 0;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin: 25px 0 15px;
+            font-size: 1.5rem;
+        }
+
+        .infographic {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .info-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .info-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .info-card ul {
+            text-align: left;
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+
+        .quiz-container {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .quiz-question {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .quiz-option {
+            padding: 15px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quiz-option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .quiz-option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            pointer-events: none;
+        }
+
+        .quiz-option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+            pointer-events: none;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .feedback.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .example-card {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 5px solid #e17055;
+        }
+
+        .example-card h4 {
+            color: #d63031;
+            margin-bottom: 10px;
+        }
+
+        .drag-drop-container {
+            display: flex;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .drag-items {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .drag-item {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            cursor: move;
+            user-select: none;
+            transition: transform 0.3s;
+        }
+
+        .drag-item:hover {
+            transform: scale(1.05);
+        }
+
+        .drag-item.dragging {
+            opacity: 0.5;
+        }
+
+        .drop-zones {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .drop-zone {
+            background: #f8f9fa;
+            border: 2px dashed #ddd;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            min-height: 100px;
+            transition: all 0.3s;
+        }
+
+        .drop-zone.drag-over {
+            background: #e3f2fd;
+            border-color: #667eea;
+        }
+
+        .drop-zone h4 {
+            margin-bottom: 10px;
+            color: #764ba2;
+        }
+
+        .dropped-item {
+            background: #28a745;
+            color: white;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 6px;
+        }
+
+        .matching-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .matching-item {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .matching-item:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .matching-item.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .matching-item.matched {
+            background: #28a745;
+            color: white;
+            border-color: #28a745;
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 10px 5px;
+            transition: transform 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+        }
+
+        .scenario-builder {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .scenario-input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        textarea.scenario-input {
+            min-height: 100px;
+            font-family: inherit;
+        }
+
+        .scenario-output {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #667eea;
+            display: none;
+        }
+
+        .scenario-output.show {
+            display: block;
+        }
+
+        .achievement-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            animation: bounceIn 0.5s ease;
+        }
+
+        @keyframes bounceIn {
+            from { transform: scale(0); }
+            50% { transform: scale(1.1); }
+            to { transform: scale(1); }
+        }
+
+        .stats-panel {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .lesson-example {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .lesson-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .lesson-section {
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .lesson-section ul {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+
+        .lesson-section ul li {
+            margin: 5px 0;
+        }
+
+        .gamification-element {
+            display: inline-block;
+            background: #fff3cd;
+            color: #856404;
+            padding: 5px 12px;
+            border-radius: 15px;
+            margin: 5px;
+            font-size: 0.9rem;
+            border: 1px solid #ffeaa7;
+        }
+
+        /* Стилі для платформ */
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .platform-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .platform-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+            border-color: #667eea;
+        }
+
+        .platform-card h4 {
+            color: #667eea;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .platform-number {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .platform-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .platform-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: transform 0.3s;
+        }
+
+        .platform-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .platform-category {
+            display: inline-block;
+            background: #f0f4ff;
+            color: #667eea;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        /* Анімація зірочок */
+        .stars-notification {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            z-index: 1000;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            animation: popIn 0.3s ease;
+            display: none;
+        }
+
+        .stars-notification.show {
+            display: block;
+        }
+
+        @keyframes popIn {
+            from { 
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+            }
+            to { 
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .stars-animation {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            animation: sparkle 0.5s infinite alternate;
+        }
+
+        @keyframes sparkle {
+            from { transform: scale(1) rotate(0deg); }
+            to { transform: scale(1.2) rotate(10deg); }
+        }
+
+        .notification-text {
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.3rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .progress-bar {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .page {
+                padding: 20px;
+            }
+
+            .matching-container {
+                grid-template-columns: 1fr;
+            }
+
+            .drag-drop-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // Глобальні змінні для відстеження прогресу
+        let userXP = 0;
+        let completedTasks = 0;
+        let badges = [];
+        let userLevel = 1;
+        let selectedMatchItems = [];
+        let matchedPairs = 0;
+        let quizAnswered = false;
+
+        // Функція показу повідомлення з зірочками
+        function showStarsNotification(message) {
+            // Створюємо елемент повідомлення, якщо його ще немає
+            let notification = document.getElementById('starsNotification');
+            if (!notification) {
+                notification = document.createElement('div');
+                notification.id = 'starsNotification';
+                notification.className = 'stars-notification';
+                document.body.appendChild(notification);
+            }
+            
+            // Встановлюємо вміст
+            notification.innerHTML = `
+                <div class="stars-animation">⭐✨🌟✨⭐</div>
+                <div class="notification-text">${message}</div>
+            `;
+            
+            // Показуємо повідомлення
+            notification.classList.add('show');
+            
+            // Ховаємо через 2 секунди
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 2000);
+        }
+
+        // Функція показу сторінки
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            const buttons = document.querySelectorAll('.nav-btn');
+            
+            pages.forEach(page => page.classList.remove('active'));
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            event.target.classList.add('active');
+            
+            window.scrollTo(0, 0);
+        }
+
+        // Функція оновлення прогресу
+        function updateProgress() {
+            const progressBar = document.getElementById('progressBar');
+            const totalXPDisplay = document.getElementById('totalXP');
+            const completedTasksDisplay = document.getElementById('completedTasks');
+            const badgeCountDisplay = document.getElementById('badgeCount');
+            const levelDisplay = document.getElementById('levelDisplay');
+            
+            totalXPDisplay.textContent = userXP;
+            completedTasksDisplay.textContent = completedTasks;
+            badgeCountDisplay.textContent = badges.length;
+            
+            // Визначення рівня
+            if (userXP >= 500) userLevel = 5;
+            else if (userXP >= 400) userLevel = 4;
+            else if (userXP >= 300) userLevel = 3;
+            else if (userXP >= 150) userLevel = 2;
+            else userLevel = 1;
+            
+            levelDisplay.textContent = userLevel;
+            
+            // Прогрес-бар (максимум 500 XP = 100%)
+            const progressPercent = Math.min((userXP / 500) * 100, 100);
+            progressBar.style.width = progressPercent + '%';
+            progressBar.textContent = Math.round(progressPercent) + '%';
+        }
+
+        // Функція додавання бейджа
+        function addBadge(badgeName) {
+            if (!badges.includes(badgeName)) {
+                badges.push(badgeName);
+                const achievementsList = document.getElementById('achievementsList');
+                const badge = document.createElement('span');
+                badge.className = 'achievement-badge';
+                badge.textContent = '🏆 ' + badgeName;
+                achievementsList.appendChild(badge);
+                updateProgress();
+            }
+        }
+
+        // Функція завершення розділу
+        function completeSection(sectionName) {
+            const xpRewards = {
+                'theory': 100,
+                'interactive': 150,
+                'examples': 100,
+                'platforms': 100,
+                'builder': 200
+            };
+            
+            const badgeNames = {
+                'theory': 'Теоретик',
+                'interactive': 'Практик',
+                'examples': 'Дослідник',
+                'platforms': 'Технолог',
+                'builder': 'Архітектор'
+            };
+            
+            if (!badges.includes(badgeNames[sectionName])) {
+                userXP += xpRewards[sectionName];
+                completedTasks++;
+                addBadge(badgeNames[sectionName]);
+                showStarsNotification(`🎉 Вітаємо!<br>Ви отримали +${xpRewards[sectionName]} XP<br>та бейдж "${badgeNames[sectionName]}"!`);
+            } else {
+                showStarsNotification('⚠️ Ви вже завершили цей розділ!');
+            }
+        }
+
+        // Функція перевірки відповіді в квізі
+        function checkAnswer(element, isCorrect) {
+            if (quizAnswered) return;
+            
+            const feedback = document.getElementById('feedback1');
+            const options = document.querySelectorAll('#quizOptions .quiz-option');
+            
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+            
+            if (isCorrect) {
+                element.classList.add('correct');
+                feedback.className = 'feedback success show';
+                feedback.textContent = '✅ Правильно! XP (Experience Points) — це очки досвіду. +20 XP';
+                userXP += 20;
+                updateProgress();
+            } else {
+                element.classList.add('incorrect');
+                feedback.className = 'feedback error show';
+                feedback.textContent = '❌ Неправильно. Спробуйте ще раз вивчити теорію.';
+            }
+            
+            quizAnswered = true;
+        }
+
+        // Функція гри на співставлення
+        function selectMatch(element) {
+            if (element.classList.contains('matched')) return;
+            
+            if (selectedMatchItems.length === 0) {
+                element.classList.add('selected');
+                selectedMatchItems.push(element);
+            } else if (selectedMatchItems.length === 1) {
+                if (selectedMatchItems[0] === element) {
+                    element.classList.remove('selected');
+                    selectedMatchItems = [];
+                    return;
+                }
+                
+                element.classList.add('selected');
+                selectedMatchItems.push(element);
+                
+                const pair1 = selectedMatchItems[0].getAttribute('data-pair');
+                const pair2 = selectedMatchItems[1].getAttribute('data-pair');
+                
+                setTimeout(() => {
+                    if (pair1 === pair2) {
+                        selectedMatchItems.forEach(item => {
+                            item.classList.remove('selected');
+                            item.classList.add('matched');
+                        });
+                        matchedPairs++;
+                        
+                        if (matchedPairs === 4) {
+                            showStarsNotification('🎊 Вітаємо!<br>Ви правильно співставили всі пари!<br>+50 XP');
+                            userXP += 50;
+                            updateProgress();
+                        }
+                    } else {
+                        selectedMatchItems.forEach(item => {
+                            item.classList.remove('selected');
+                        });
+                    }
+                    selectedMatchItems = [];
+                }, 500);
+            }
+        }
+
+        // Drag and Drop функціонал
+        let draggedElement = null;
+
+        function initDragDrop() {
+            const dragItems = document.querySelectorAll('.drag-item');
+            const dropZones = document.querySelectorAll('.drop-zone');
+            
+            dragItems.forEach(item => {
+                item.addEventListener('dragstart', function(e) {
+                    draggedElement = this;
+                    this.classList.add('dragging');
+                });
+                
+                item.addEventListener('dragend', function() {
+                    this.classList.remove('dragging');
+                });
+            });
+            
+            dropZones.forEach(zone => {
+                zone.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    this.classList.add('drag-over');
+                });
+                
+                zone.addEventListener('dragleave', function() {
+                    this.classList.remove('drag-over');
+                });
+                
+                zone.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    this.classList.remove('drag-over');
+                    
+                    if (draggedElement) {
+                        const droppedItem = document.createElement('div');
+                        droppedItem.className = 'dropped-item';
+                        droppedItem.textContent = draggedElement.textContent;
+                        droppedItem.setAttribute('data-category', draggedElement.getAttribute('data-category'));
+                        this.appendChild(droppedItem);
+                        draggedElement.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        function checkDragDrop() {
+            const dropZones = document.querySelectorAll('.drop-zone');
+            let correct = 0;
+            let total = 0;
+            
+            dropZones.forEach(zone => {
+                const zoneCategory = zone.getAttribute('data-category');
+                const droppedItems = zone.querySelectorAll('.dropped-item');
+                
+                droppedItems.forEach(item => {
+                    total++;
+                    if (item.getAttribute('data-category') === zoneCategory) {
+                        correct++;
+                    }
+                });
+            });
+            
+            const feedback = document.getElementById('dragFeedback');
+            if (total === 6 && correct === 6) {
+                feedback.className = 'feedback success show';
+                feedback.textContent = '✅ Відмінно! Всі елементи розміщено правильно! +80 XP';
+                userXP += 80;
+                updateProgress();
+            } else if (total === 6) {
+                feedback.className = 'feedback error show';
+                feedback.textContent = '❌ Правильно: ' + correct + '/6. Спробуйте ще раз!';
+            } else {
+                feedback.className = 'feedback error show';
+                feedback.textContent = '⚠️ Розмістіть всі елементи перед перевіркою.';
+            }
+        }
+
+        function resetDragDrop() {
+            const dragItems = document.querySelectorAll('.drag-item');
+            const droppedItems = document.querySelectorAll('.dropped-item');
+            const feedback = document.getElementById('dragFeedback');
+            
+            dragItems.forEach(item => item.style.display = 'block');
+            droppedItems.forEach(item => item.remove());
+            feedback.classList.remove('show');
+        }
+
+        // Функція розгортання/згортання прикладів
+        function toggleExample(exampleId) {
+            const content = document.getElementById(exampleId + '-content');
+            const arrow = document.getElementById(exampleId + '-arrow');
+            
+            if (content.style.display === 'none' || content.style.display === '') {
+                content.style.display = 'block';
+                arrow.textContent = '▲';
+            } else {
+                content.style.display = 'none';
+                arrow.textContent = '▼';
+            }
+        }
+
+        // Конструктор сценаріїв
+        function generateScenario() {
+            const subject = document.getElementById('subjectInput').value;
+            const topic = document.getElementById('topicInput').value;
+            const goal = document.getElementById('goalInput').value;
+            
+            if (!subject || !topic || !goal) {
+                showStarsNotification('⚠️ Будь ласка, заповніть всі поля!');
+                return;
+            }
+            
+            const output = document.getElementById('scenarioOutput');
+            output.innerHTML = `
+                <h4>🎮 Ваш сценарій гейміфікації</h4>
+                <p><strong>Предмет:</strong> ${subject}</p>
+                <p><strong>Тема:</strong> ${topic}</p>
+                <p><strong>Мета:</strong> ${goal}</p>
+                
+                <h4 style="margin-top: 20px;">Рекомендована система балів:</h4>
+                <ul>
+                    <li>Виконання основного завдання: +50 XP</li>
+                    <li>Активність на уроці: +10 XP за відповідь</li>
+                    <li>Додаткове завдання: +30 XP</li>
+                    <li>Проєктна робота: +100 XP</li>
+                </ul>
+                
+                <h4 style="margin-top: 20px;">Пропоновані рівні:</h4>
+                <ul>
+                    <li>Рівень 1: Новачок (0-100 XP)</li>
+                    <li>Рівень 2: Учень (101-250 XP)</li>
+                    <li>Рівень 3: Знавець (251-500 XP)</li>
+                    <li>Рівень 4: Експерт (501-1000 XP)</li>
+                    <li>Рівень 5: Майстер (1001+ XP)</li>
+                </ul>
+                
+                <h4 style="margin-top: 20px;">Ідеї для бейджів:</h4>
+                <ul>
+                    <li>🏆 "Перший крок" - за перше виконане завдання</li>
+                    <li>⭐ "Активіст" - за 10 відповідей на уроці</li>
+                    <li>🎯 "Снайпер" - за 100% на тесті</li>
+                    <li>🤝 "Командний гравець" - за допомогу однокласникам</li>
+                    <li>🚀 "Дослідник" - за додаткові проєкти</li>
+                </ul>
+            `;
+            output.classList.add('show');
+            
+            userXP += 100;
+            completedTasks++;
+            addBadge('Творець сценаріїв');
+            showStarsNotification('🎉 Вітаємо!<br>Ви створили свій перший сценарій!<br>+100 XP');
+        }
+
+        // Функція перемішування елементів
+        function shuffleMatchingGame() {
+            const container = document.getElementById('matchingGame');
+            const items = Array.from(container.children);
+            
+            // Перемішуємо масив
+            for (let i = items.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [items[i], items[j]] = [items[j], items[i]];
+            }
+            
+            // Очищуємо контейнер та додаємо елементи у новому порядку
+            container.innerHTML = '';
+            items.forEach(item => container.appendChild(item));
+        }
+
+        // Ініціалізація при завантаженні
+        window.addEventListener('load', function() {
+            initDragDrop();
+            updateProgress();
+            shuffleMatchingGame();
+        });
+    </script>
+    <header>
+        <div class="header-content">
+            <h1>🎮 Гейміфікація в освіті</h1>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar">0%</div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-buttons">
+            <button class="nav-btn active" onclick="showPage('home')">🏠 Головна</button>
+            <button class="nav-btn" onclick="showPage('theory')">📚 Теорія</button>
+            <button class="nav-btn" onclick="showPage('interactive')">🎯 Вправи</button>
+            <button class="nav-btn" onclick="showPage('examples')">💡 Приклади</button>            
+            <button class="nav-btn" onclick="showPage('builder')">🔧 Конструктор</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- HOME PAGE -->
+        <div id="home" class="page active">
+            <h2>Ласкаво просимо до курсу з гейміфікації!</h2>
+            
+            <div class="stats-panel">
+                <div class="stat-item">
+                    <div class="stat-value" id="totalXP">0</div>
+                    <div class="stat-label">Ваші бали XP</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="completedTasks">0</div>
+                    <div class="stat-label">Завершено завдань</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="badgeCount">0</div>
+                    <div class="stat-label">Зароблено бейджів</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="levelDisplay">1</div>
+                    <div class="stat-label">Ваш рівень</div>
+                </div>
+            </div>
+
+            <div id="achievementsList"></div>
+
+            <h3>Що ви дізнаєтесь:</h3>
+            <div class="infographic">
+                <div class="info-card">
+                    <div class="info-icon">🎯</div>
+                    <h4>Основи гейміфікації</h4>
+                    <p>Принципи та психологія ігрових механік в освіті</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">⭐</div>
+                    <h4>Елементи гейміфікації</h4>
+                    <p>Бали, нагороди, рівні та завдання</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🎨</div>
+                    <h4>Практичні приклади</h4>
+                    <p>Готові сценарії для різних предметів</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🔧</div>
+                    <h4>Інструменти</h4>
+                    <p>Конструктор власних ігрових систем</p>
+                </div>
+            </div>
+
+            <h3>Ваші досягнення:</h3>
+            <p>Проходьте розділи, виконуйте завдання та збирайте бейджі!</p>
+        </div>
+
+        <!-- THEORY PAGE -->
+        <div id="theory" class="page">
+            <h2>📚 Теоретичні основи гейміфікації</h2>
+            
+            <h3>Що таке гейміфікація?</h3>
+            <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 20px;">
+                <strong>Гейміфікація</strong> — це застосування ігрових елементів та принципів у неігровому контексті, зокрема в освіті. 
+                Це не перетворення уроку на гру, а додавання ігрових механік для підвищення мотивації та залученості учнів.
+            </p>
+
+            <h3>Чотири ключові елементи гейміфікації</h3>
+            <div class="infographic">
+                <div class="info-card">
+                    <div class="info-icon">🏆</div>
+                    <h4>БАЛИ (Points)</h4>
+                    <p><strong>XP (Experience Points)</strong> — очки досвіду за виконані завдання</p>
+                    <p><strong>Приклади:</strong></p>
+                    <ul>
+                        <li>+10 XP за правильну відповідь</li>
+                        <li>+50 XP за домашнє завдання</li>
+                        <li>+100 XP за проєкт</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🎁</div>
+                    <h4>НАГОРОДИ (Rewards)</h4>
+                    <p><strong>Бейджі, значки, привілеї</strong></p>
+                    <p><strong>Типи нагород:</strong></p>
+                    <ul>
+                        <li>Віртуальні бейджі</li>
+                        <li>Реальні привілеї</li>
+                        <li>Статуси та звання</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">📊</div>
+                    <h4>РІВНІ (Levels)</h4>
+                    <p><strong>Прогрес від новачка до майстра</strong></p>
+                    <p><strong>Приклад системи:</strong></p>
+                    <ul>
+                        <li>Рівень 1: Учень (0-100 XP)</li>
+                        <li>Рівень 2: Знавець (101-300 XP)</li>
+                        <li>Рівень 3: Майстер (301+ XP)</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">✅</div>
+                    <h4>ЗАВДАННЯ (Quests)</h4>
+                    <p><strong>Структуровані навчальні місії</strong></p>
+                    <p><strong>Види квестів:</strong></p>
+                    <ul>
+                        <li>Основні (обов'язкові теми)</li>
+                        <li>Побічні (додаткові)</li>
+                        <li>Босс-битви (контрольні)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Психологічна основа</h3>
+            <div class="example-card">
+                <h4>Теорія самодетермінації (Deci & Ryan)</h4>
+                <p><strong>🎯 Автономія:</strong> учні самі обирають завдання та шляхи розвитку</p>
+                <p><strong>💪 Компетентність:</strong> відчуття прогресу та майстерності</p>
+                <p><strong>👥 Зв'язок:</strong> взаємодія з однокласниками, спільні досягнення</p>
+            </div>
+
+            <h3>Переваги гейміфікації в освіті</h3>
+            <ul style="font-size: 1.1rem; line-height: 2; margin: 20px 0; padding-left: 30px;">
+                <li>✅ Підвищення мотивації та залученості учнів</li>
+                <li>✅ Візуалізація прогресу навчання</li>
+                <li>✅ Зниження страху перед помилками</li>
+                <li>✅ Розвиток самостійності та відповідальності</li>
+                <li>✅ Створення духу здорової конкуренції</li>
+                <li>✅ Персоналізація навчального досвіду</li>
+            </ul>
+
+            <button class="btn-primary" onclick="completeSection('theory')">✅ Я опанував/опанувала теорію (+100 XP)</button>
+        </div>
+
+        <!-- INTERACTIVE PAGE -->
+        <div id="interactive" class="page">
+            <h2>🎯 Інтерактивні вправи</h2>
+
+            <h3>Вправа 1: Тест на знання</h3>
+            <div class="quiz-container">
+                <div class="quiz-question">Що таке XP в контексті гейміфікації?</div>
+                <div class="quiz-options" id="quizOptions">
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">
+                        Розширений пакет навчальних матеріалів
+                    </div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">
+                        Очки досвіду, які нараховуються за виконання завдань
+                    </div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">
+                        Екстремальна перевірка знань
+                    </div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">
+                        Експериментальна практика викладання
+                    </div>
+                </div>
+                <div class="feedback" id="feedback1"></div>
+            </div>
+
+            <h3>Вправа 2: Співставлення елементів</h3>
+            <p>Оберіть пару термінів, які пов'язані між собою. Клікайте на картки по черзі.</p>
+            <div class="matching-container" id="matchingGame">
+                <div class="matching-item" data-pair="1" onclick="selectMatch(this)">Бали (Points)</div>
+                <div class="matching-item" data-pair="1" onclick="selectMatch(this)">Нараховуються за виконання завдань</div>
+                <div class="matching-item" data-pair="2" onclick="selectMatch(this)">Рівні (Levels)</div>
+                <div class="matching-item" data-pair="2" onclick="selectMatch(this)">Показують прогрес учня</div>
+                <div class="matching-item" data-pair="3" onclick="selectMatch(this)">Квести (Quests)</div>
+                <div class="matching-item" data-pair="3" onclick="selectMatch(this)">Структуровані навчальні завдання</div>
+                <div class="matching-item" data-pair="4" onclick="selectMatch(this)">Бейджі (Badges)</div>
+                <div class="matching-item" data-pair="4" onclick="selectMatch(this)">Нагороди за досягнення</div>
+            </div>
+
+            <h3>Вправа 3: Перетягування</h3>
+            <p>Перетягніть елементи гейміфікації до відповідних категорій.</p>
+            <div class="drag-drop-container">
+                <div class="drag-items" id="dragItems">
+                    <h4>Елементи гейміфікації:</h4>
+                    <div class="drag-item" draggable="true" data-category="motivation">Таблиця лідерів</div>
+                    <div class="drag-item" draggable="true" data-category="progress">Система рівнів</div>
+                    <div class="drag-item" draggable="true" data-category="reward">Віртуальна валюта</div>
+                    <div class="drag-item" draggable="true" data-category="motivation">Командні змагання</div>
+                    <div class="drag-item" draggable="true" data-category="progress">Прогрес-бар</div>
+                    <div class="drag-item" draggable="true" data-category="reward">Досягнення та бейджі</div>
+                </div>
+                <div class="drop-zones">
+                    <div class="drop-zone" data-category="motivation">
+                        <h4>🎯 Мотивація</h4>
+                    </div>
+                    <div class="drop-zone" data-category="progress">
+                        <h4>📊 Прогрес</h4>
+                    </div>
+                    <div class="drop-zone" data-category="reward">
+                        <h4>🎁 Нагороди</h4>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="checkDragDrop()">Перевірити відповіді</button>
+            <button class="btn-primary" onclick="resetDragDrop()">Скинути</button>
+            <div class="feedback" id="dragFeedback"></div>
+
+            <button class="btn-primary" onclick="completeSection('interactive')" style="margin-top: 30px;">
+                ✅ Я виконав/виконала всі вправи (+150 XP)
+            </button>
+        </div>
+
+        <!-- EXAMPLES PAGE -->
+        <div id="examples" class="page">
+            <h2>💡 Конкретні Сценарії для Вашого Уроку</h2>
+            
+            <p style="font-size: 1.1rem; margin-bottom: 30px;">
+                Оберіть ваш предмет та ознайомтесь з готовими сценаріями гейміфікації, які можна адаптувати для ваших уроків.
+            </p>
+
+            <!-- Історія та Громадянська освіта -->
+            <div class="example-card" style="cursor: pointer; background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);" onclick="toggleExample('history')">
+                <h3 style="display: flex; align-items: center; justify-content: space-between; margin: 0;">
+                    <span>🛡️ Історія та Громадянська освіта: Археологи Часу</span>
+                    <span id="history-arrow">▼</span>
+                </h3>
+            </div>
+            <div id="history-content" class="lesson-example" style="display: none; margin-top: 10px;">
+                <div class="lesson-header">
+                    <h4>Місія "Зберегти Спадщину"</h4>
+                    <p>Тема: Київська Русь | Клас: 7-й</p>
+                </div>
+                
+                <div class="lesson-section">
+                    <h4>🎮 Ігрова механіка: "Подорож у часі"</h4>
+                    <p><strong>Концепція:</strong> Учні стають археологами часу, які досліджують події Київської Русі та збирають історичні артефакти.</p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>Елементи гейміфікації:</h4>
+                    <p>
+                        <span class="gamification-element">🏆 Бали: +10 XP за правильну дату</span>
+                        <span class="gamification-element">📊 Рівні: Учень → Дослідник → Історик → Майстер</span>
+                        <span class="gamification-element">🎁 Бейджі: "Знавець Русі", "Археолог", "Хранитель"</span>
+                    </p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>Структура уроку:</h4>
+                    <p><strong>Квест 1 (Основний):</strong> "Заснування Києва" — переглянути відео, відповісти на 5 питань (+50 XP)</p>
+                    <p><strong>Квест 2 (Побічний):</strong> "Спадщина Ярослава Мудрого" — створити інфографіку (+100 XP)</p>
+                    <p><strong>Босс-битва:</strong> Фінальний тест по темі (+200 XP при 80%+ правильних)</p>
+                </div>
+            </div>
+
+            <!-- Українська Мова та Література -->
+            <div class="example-card" style="cursor: pointer; background: linear-gradient(135deg, #ffcccc 0%, #ff9999 100%);" onclick="toggleExample('ukrainian')">
+                <h3 style="display: flex; align-items: center; justify-content: space-between; margin: 0;">
+                    <span>📚 Українська Мова та Література: Експедиція Словом</span>
+                    <span id="ukrainian-arrow">▼</span>
+                </h3>
+            </div>
+            <div id="ukrainian-content" class="lesson-example" style="display: none; margin-top: 10px;">
+                <div class="lesson-header">
+                    <h4>Знешкодження Граматичних Помилок</h4>
+                    <p>Тема: Орфографія та пунктуація | Клас: 5-8</p>
+                </div>
+                
+                <div class="lesson-section">
+                    <h4>🎮 Ігрова механіка: "Детективи Слова"</h4>
+                    <p><strong>Концепція:</strong> Учні стають детективами, які полюють на граматичні помилки та розкривають таємниці української мови.</p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>Елементи гейміфікації:</h4>
+                    <p>
+                        <span class="gamification-element">🏆 Бали: +5 XP за знайдену помилку</span>
+                        <span class="gamification-element">📊 Рівні: Новачок → Редактор → Коректор → Майстер Слова</span>
+                        <span class="gamification-element">🎁 Бейджі: "Око Сокола", "Граматичний Ґуру"</span>
+                    </p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>Структура уроку:</h4>
+                    <p><strong>Квест 1:</strong> "Полювання на помилки" — виправити 10 речень (+50 XP)</p>
+                    <p><strong>Квест 2:</strong> "Літературна дуель" — створити власний текст без помилок (+80 XP)</p>
+                    <p><strong>Босс-битва:</strong> Диктант-челендж (+150 XP при 90%+)</p>
+                </div>
+            </div>
+
+            <!-- Початкові Класи -->
+            <div class="example-card" style="cursor: pointer; background: linear-gradient(135deg, #cce5ff 0%, #99ccff 100%);" onclick="toggleExample('primary')">
+                <h3 style="display: flex; align-items: center; justify-content: space-between; margin: 0;">
+                    <span>✏️ Початкові Класи (1-4): Команда Рятувальників</span>
+                    <span id="primary-arrow">▼</span>
+                </h3>
+            </div>
+            <div id="primary-content" class="lesson-example" style="display: none; margin-top: 10px;">
+                <div class="lesson-header">
+                    <h4>Острів "Знання"</h4>
+                    <p>Тема: Таблиця множення | Клас: 2-3</p>
+                </div>
+                
+                <div class="lesson-section">
+                    <h4>🎮 Ігрова механіка: "Острівна Пригода"</h4>
+                    <p><strong>Концепція:</strong> Діти подорожують островами, де кожен острів — це одна цифра з таблиці множення.</p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>Елементи гейміфікації:</h4>
+                    <p>
+                        <span class="gamification-element">🏆 Бали: +10 зірочок за приклад</span>
+                        <span class="gamification-element">📊 Рівні: Матрос → Капітан → Адмірал</span>
+                        <span class="gamification-element">🎁 Бейджі: "Завоювач Острова 2", "Майстер Множення"</span>
+                    </p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>Структура уроку:</h4>
+                    <p><strong>Квест 1:</strong> "Острів двійки" — розв'язати 5 прикладів (+50 зірочок)</p>
+                    <p><strong>Квест 2:</strong> "Скарб капітана" — швидкісний раунд (+70 зірочок)</p>
+                    <p><strong>Босс-битва:</strong> "Морський монстр" — змішані приклади (+100 зірочок)</p>
+                </div>
+            </div>
+
+            <!-- Іноземна Мова -->
+            <div class="example-card" style="cursor: pointer; background: linear-gradient(135deg, #ccffcc 0%, #99ff99 100%);" onclick="toggleExample('english')">
+                <h3 style="display: flex; align-items: center; justify-content: space-between; margin: 0;">
+                    <span>🌍 Іноземна Мова (Англійська): English Town Challenge</span>
+                    <span id="english-arrow">▼</span>
+                </h3>
+            </div>
+            <div id="english-content" class="lesson-example" style="display: none; margin-top: 10px;">
+                <div class="lesson-header">
+                    <h4>Візит до Мрії</h4>
+                    <p>Тема: Повсякденні фрази та лексика | Клас: 5-9</p>
+                </div>
+                
+                <div class="lesson-section">
+                    <h4>🎮 Ігрова механіка: "Віртуальне Місто"</h4>
+                    <p><strong>Концепція:</strong> Учні відвідують різні локації англомовного міста (кафе, магазин, парк) та спілкуються з NPC.</p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>Елементи гейміфікації:</h4>
+                    <p>
+                        <span class="gamification-element">🏆 Бали: +15 XP за діалог</span>
+                        <span class="gamification-element">📊 Рівні: Tourist → Resident → Citizen → Native Speaker</span>
+                        <span class="gamification-element">🎁 Бейджі: "Coffee Master", "Shopping Pro", "Conversationalist"</span>
+                    </p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>Структура уроку:</h4>
+                    <p><strong>Квест 1:</strong> "At the Café" — замовити каву англійською (+40 XP)</p>
+                    <p><strong>Квест 2:</strong> "Shopping Time" — купити 3 предмети (+60 XP)</p>
+                    <p><strong>Босс-битва:</strong> "City Tour Guide" — провести екскурсію (+120 XP)</p>
+                </div>
+            </div>
+
+            <!-- Трудове Навчання -->
+            <div class="example-card" style="cursor: pointer; background: linear-gradient(135deg, #ffe6cc 0%, #ffcc99 100%);" onclick="toggleExample('technology')">
+                <h3 style="display: flex; align-items: center; justify-content: space-between; margin: 0;">
+                    <span>🔧 Трудове Навчання (Технології): Майстерня Еволюції</span>
+                    <span id="technology-arrow">▼</span>
+                </h3>
+            </div>
+            <div id="technology-content" class="lesson-example" style="display: none; margin-top: 10px;">
+                <div class="lesson-header">
+                    <h4>Дерево Технологій</h4>
+                    <p>Тема: Обробка деревини/тканин | Клас: 5-9</p>
+                </div>
+                
+                <div class="lesson-section">
+                    <h4>🎮 Ігрова механіка: "Гільдія Майстрів"</h4>
+                    <p><strong>Концепція:</strong> Учні вступають до гільдії майстрів та розвивають свої навички через систему рангів.</p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>Елементи гейміфікації:</h4>
+                    <p>
+                        <span class="gamification-element">🏆 Бали: +20 XP за виріб</span>
+                        <span class="gamification-element">📊 Рівні: Учень → Підмайстер → Майстер → Гранд-Майстер</span>
+                        <span class="gamification-element">🎁 Бейджі: "Столяр", "Швець", "Дизайнер"</span>
+                    </p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>Структура уроку:</h4>
+                    <p><strong>Квест 1:</strong> "Перший виріб" — виготовити шпатель/серветку (+50 XP)</p>
+                    <p><strong>Квест 2:</strong> "Творчий проект" — власний дизайн (+100 XP)</p>
+                    <p><strong>Босс-битва:</strong> "Виставка робіт" — презентація (+150 XP)</p>
+                </div>
+            </div>
+
+            <!-- Математика -->
+            <div class="example-card" style="cursor: pointer; background: linear-gradient(135deg, #e8d5ff 0%, #c9a7ff 100%);" onclick="toggleExample('math')">
+                <h3 style="display: flex; align-items: center; justify-content: space-between; margin: 0;">
+                    <span>🔢 Математика: Лабіринт Рівнянь</span>
+                    <span id="math-arrow">▼</span>
+                </h3>
+            </div>
+            <div id="math-content" class="lesson-example" style="display: none; margin-top: 10px;">
+                <div class="lesson-header">
+                    <h4>Мандрівка Математичним Лабіринтом</h4>
+                    <p>Тема: Лінійні рівняння | Клас: 7-8</p>
+                </div>
+                
+                <div class="lesson-section">
+                    <h4>🎮 Ігрова механіка: "Розкрий Код"</h4>
+                    <p><strong>Концепція:</strong> Учні є математичними детективами, які розкривають коди через розв'язування рівнянь. Кожне правильно розв'язане рівняння відкриває нову частину лабіринту.</p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>Елементи гейміфікації:</h4>
+                    <p>
+                        <span class="gamification-element">🏆 Бали: +15 XP за рівняння</span>
+                        <span class="gamification-element">📊 Рівні: Учень → Алгебраїст → Математик → Геній</span>
+                        <span class="gamification-element">🎁 Бейджі: "Розгадувач Кодів", "Швидкий Розум", "Математичний Ниндзя"</span>
+                    </p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>Структура уроку:</h4>
+                    <p><strong>Квест 1 (Основний):</strong> "Перший рівень лабіринту" — розв'язати 5 простих рівнянь (+75 XP)</p>
+                    <p><strong>Квест 2 (Побічний):</strong> "Таємна кімната" — розв'язати складне рівняння з дробами (+120 XP)</p>
+                    <p><strong>Босс-битва:</strong> "Фінальний код" — розв'язати систему рівнянь за обмежений час (+200 XP)</p>
+                    <p><strong>Бонус:</strong> Учні, які допомагають однокласникам, отримують бейдж "Наставник" (+30 XP)</p>
+                </div>
+            </div>
+
+            <!-- Французька мова -->
+            <div class="example-card" style="cursor: pointer; background: linear-gradient(135deg, #ffd6e8 0%, #ffb3d9 100%);" onclick="toggleExample('french')">
+                <h3 style="display: flex; align-items: center; justify-content: space-between; margin: 0;">
+                    <span>🇫🇷 Французька Мова: Подорож до Парижу</span>
+                    <span id="french-arrow">▼</span>
+                </h3>
+            </div>
+            <div id="french-content" class="lesson-example" style="display: none; margin-top: 10px;">
+                <div class="lesson-header">
+                    <h4>Voyage à Paris (Подорож до Парижу)</h4>
+                    <p>Тема: Діалоги в повсякденних ситуаціях | Клас: 5-11</p>
+                </div>
+                
+                <div class="lesson-section">
+                    <h4>🎮 Ігрова механіка: "Квест по Парижу"</h4>
+                    <p><strong>Концепція:</strong> Учні віртуально подорожують Парижем, відвідують визначні місця (Ейфелева вежа, Лувр, кафе) та спілкуються французькою. Кожна локація — новий рівень.</p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>Елементи гейміфікації:</h4>
+                    <p>
+                        <span class="gamification-element">🏆 Бали: +20 XP за діалог</span>
+                        <span class="gamification-element">📊 Рівні: Touriste → Étudiant → Parisien → Expert</span>
+                        <span class="gamification-element">🎁 Бейджі: "Bon Appétit" (за замовлення в кафе), "Culture" (за екскурсію в Лувр), "Francophile"</span>
+                    </p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>Структура уроку:</h4>
+                    <p><strong>Квест 1:</strong> "Au Café de Flore" — замовити каву та круасан французькою (+50 XP)</p>
+                    <p><strong>Квест 2:</strong> "À la Tour Eiffel" — купити квиток та поспілкуватися з екскурсоводом (+80 XP)</p>
+                    <p><strong>Квест 3:</strong> "Shopping aux Champs-Élysées" — діалог у магазині (+70 XP)</p>
+                    <p><strong>Босс-битва:</strong> "Презентація про Париж" — повністю французькою (+180 XP)</p>
+                    <p><strong>Особливість:</strong> За використання французьких виразів у класі — +5 XP миттєво!</p>
+                </div>
+            </div>
+
+            <!-- Географія -->
+            <div class="example-card" style="cursor: pointer; background: linear-gradient(135deg, #d4f1f4 0%, #a0e7e5 100%);" onclick="toggleExample('geography')">
+                <h3 style="display: flex; align-items: center; justify-content: space-between; margin: 0;">
+                    <span>🌍 Географія: Навколо Світу за 80 Днів</span>
+                    <span id="geography-arrow">▼</span>
+                </h3>
+            </div>
+            <div id="geography-content" class="lesson-example" style="display: none; margin-top: 10px;">
+                <div class="lesson-header">
+                    <h4>Експедиція Континентами</h4>
+                    <p>Тема: Материки та океани світу | Клас: 6-7</p>
+                </div>
+                
+                <div class="lesson-section">
+                    <h4>🎮 Ігрова механіка: "Світовий Мандрівник"</h4>
+                    <p><strong>Концепція:</strong> Учні стають дослідниками-мандрівниками, які збирають "паспортні штампи" з різних країн. Кожен континент — це новий регіон для дослідження з унікальними завданнями.</p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>Елементи гейміфікації:</h4>
+                    <p>
+                        <span class="gamification-element">🏆 Бали: +25 XP за країну</span>
+                        <span class="gamification-element">📊 Рівні: Турист → Мандрівник → Дослідник → Географ → Картограф</span>
+                        <span class="gamification-element">🎁 Бейджі: "Завоювач Європи", "Дослідник Африки", "Майстер Карт", "Клімат-Експерт"</span>
+                    </p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>Структура уроку:</h4>
+                    <p><strong>Квест 1:</strong> "Євразія" — визначити 10 країн на карті, назвати столиці (+100 XP)</p>
+                    <p><strong>Квест 2:</strong> "Океанія" — створити презентацію про унікальність регіону (+120 XP)</p>
+                    <p><strong>Квест 3 (Побічний):</strong> "Кліматичні зони" — зіставити зони з континентами (+80 XP)</p>
+                    <p><strong>Босс-битва:</strong> "Географічний детектив" — визначити країну за описом клімату, рельєфу та культури (+250 XP)</p>
+                    <p><strong>Секретна місія:</strong> Знайти на карті 5 найвищих гір світу (+150 XP, бейдж "Альпініст Знань")</p>
+                </div>
+
+                <div class="lesson-section">
+                    <h4>Додаткові механіки:</h4>
+                    <p>🗺️ <strong>Збір колекції:</strong> Учні збирають "віртуальні сувеніри" з кожної країни</p>
+                    <p>🌦️ <strong>Погодний прогноз:</strong> Бонус +10 XP за правильний опис клімату країни</p>
+                    <p>👥 <strong>Командна гра:</strong> "Географічна естафета" — команди змагаються у швидкості визначення країн</p>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="completeSection('examples')" style="margin-top: 30px;">
+                ✅ Я ознайомився/ознайомилася з прикладами гейміфікації на уроках (+100 XP)
+            </button>
+        </div>
+
+        <!-- PLATFORMS PAGE -->
+        <div id="platforms" class="page">
+            <h2>🖥️ Цифрові Платформи для Гейміфікованого Навчання</h2>
+            
+            <p style="font-size: 1.1rem; margin-bottom: 30px;">
+                20 інструментів, які допоможуть вам швидко інтегрувати бали, змагання та нагороди у ваш освітній процес.
+            </p>
+
+            <div class="platform-grid">
+                <!-- 1. Kahoot -->
+                <div class="platform-card">
+                    <h4><span class="platform-number">1</span> Kahoot!</h4>
+                    <span class="platform-category">Вікторини</span>
+                    <p>Створення вікторин та опитувань у режимі реального часу. Бали та лідерборди.</p>
+                    <a href="https://kahoot.com" target="_blank" class="platform-link">🔗 Відвідати сайт</a>
+                </div>
+
+                <!-- 2. Quizizz -->
+                <div class="platform-card">
+                    <h4><span class="platform-number">2</span> Quizizz</h4>
+                    <span class="platform-category">Квізи</span>
+                    <p>Квізи, які учні проходять у власному темпі. Міми, теми та аватари.</p>
+                    <a href="https://quizizz.com" target="_blank" class="platform-link">🔗 Відвідати сайт</a>
+                </div>
+
+                <!-- 3. Gimkit -->
+                <div class="platform-card">
+                    <h4><span class="platform-number">3</span> Gimkit</h4>
+                    <span class="platform-category">Ігри</span>
+                    <p>Гра на основі відповідей. Учні заробляють віртуальні гроші, які можуть витратити на бонуси.</p>
+                    <a href="https://www.gimkit.com" target="_blank" class="platform-link">🔗 Відвідати сайт</a>
+                </div>
+
+                <!-- 4. Blooket -->
+                <div class="platform-card">
+                    <h4><span class="platform-number">4</span> Blooket</h4>
+                    <span class="platform-category">Ігрові режими</span>
+                    <p>Різноманітні ігрові режими (Tower Defense, Gold Quest) на основі навчального матеріалу.</p>
+                    <a href="https://www.blooket.com" target="_blank" class="platform-link">🔗 Відвідати сайт</a>
+                </div>
+
+                <!-- 5. ClassDojo -->
+                <div class="platform-card">
+                    <h4><span class="platform-number">5</span> ClassDojo</h4>
+                    <span class="platform-category">Управління класом</span>
+                    <p>Система управління поведінкою: бали за навички, аватари-монстрики та комунікація з батьками.</p>
+                    <a href="https://www.classdojo.com" target="_blank" class="platform-link">🔗 Відвідати сайт</a>
+                </div>
+
+                <!-- 6. Classcraft -->
+                <div class="platform-card">
+                    <h4><span class="platform-number">6</span> Classcraft</h4>
+                    <span class="platform-category">RPG</span>
+                    <p>Повноцінна RPG-гра: учні мають HP, XP, отримують сили та артефакти за виконання завдань.</p>
+                    <a href="https://www.classcraft.com" target="_blank" class="platform-link">🔗 Відвідати сайт</a>
+                </div>
+
+                <!-- 7. Minecraft: Education Edition -->
+                <div class="platform-card">
+                    <h4><span class="platform-number">7</span> Minecraft: Ed.</h4>
+                    <span class="platform-category">Ігровий світ</span>
+                    <p>Використання ігрового світу для моделювання історичних подій або наукових експериментів (квести).</p>
+                    <a href="https://education.minecraft.net" target="_blank" class="platform-link">🔗 Відвідати сайт</a>
+                </div>
+
+                <!-- 8. Duolingo -->
+                <div class="platform-card">
+                    <h4><span class="platform-number">8</span> Duolingo</h4>
+                    <span class="platform-category">Мови</span>
+                    <p>Гейміфікація вивчення мов: смуги (streaks), ліги, XP за щоденне виконання вправ.</p>
+                    <a href="https://www.duolingo.com" target="_blank" class="platform-link">🔗 Відвідати сайт</a>
+                </div>
+
+                <!-- 9. CodeCombat -->
+                <div class="platform-card">
+                    <h4><span class="platform-number">9</span> CodeCombat</h4>
+                    <span class="platform-category">Програмування</span>
+                    <p>Навчання програмуванню через текстову RPG-гру: кожен рядок коду — це дія героя.</p>
+                    <a href="https://codecombat.com" target="_blank" class="platform-link">🔗 Відвідати сайт</a>
+                </div>
+
+                <!-- 10. Quizlet -->
+                <div class="platform-card">
+                    <h4><span class="platform-number">10</span> Quizlet</h4>
+                    <span class="platform-category">Картки</span>
+                    <p>Інтерактивні флешкартки та гра "Match" для запам'ятовування термінів.</p>
+                    <a href="https://quizlet.com" target="_blank" class="platform-link">🔗 Відвідати сайт</a>
+                </div>
+
+                <!-- 11. Bamboozle -->
+                <div class="platform-card">
+                    <h4><span class="platform-number">11</span> Bamboozle</h4>
+                    <span class="platform-category">Вікторини</span>
+                    <p>Командна гра-вікторина без необхідності мати пристрої для кожного учня. Елементи неслідкування.</p>
+                    <a href="https://www.baamboozle.com" target="_blank" class="platform-link">🔗 Відвідати сайт</a>
+                </div>
+
+                <!-- 12. Socrative -->
+                <div class="platform-card">
+                    <h4><span class="platform-number">12</span> Socrative</h4>
+                    <span class="platform-category">Опитування</span>
+                    <p>Вікторини та "Space Race" (космічні перегони) для командного змагання.</p>
+                    <a href="https://www.socrative.com" target="_blank" class="platform-link">🔗 Відвідати сайт</a>
+                </div>
+
+                <!-- 13. Plickers -->
+                <div class="platform-card">
+                    <h4><span class="platform-number">13</span> Plickers</h4>
+                    <span class="platform-category">Без гаджетів</span>
+                    <p>Гейміфікація для класів без достатньої кількості гаджетів. Використовує картки-відповіді.</p>
+                    <a href="https://get.plickers.com" target="_blank" class="platform-link">🔗 Відвідати сайт</a>
+                </div>
+
+                <!-- 14. Nearpod -->
+                <div class="platform-card">
+                    <h4><span class="platform-number">14</span> Nearpod</h4>
+                    <span class="platform-category">Інтерактивні уроки</span>
+                    <p>Інтерактивні уроки з вбудованою грою "Time to Climb" (гірські перегони).</p>
+                    <a href="https://nearpod.com" target="_blank" class="platform-link">🔗 Відвідати сайт</a>
+                </div>
+
+                <!-- 15. Genially -->
+                <div class="platform-card">
+                    <h4><span class="platform-number">15</span> Genially</h4>
+                    <span class="platform-category">Інтерактивний контент</span>
+                    <p>Інструмент для створення власних інтерактивних ігор, квестів та escape-кімнат.</p>
+                    <a href="https://genial.ly" target="_blank" class="platform-link">🔗 Відвідати сайт</a>
+                </div>
+
+                <!-- 16. Edpuzzle -->
+                <div class="platform-card">
+                    <h4><span class="platform-number">16</span> Edpuzzle</h4>
+                    <span class="platform-category">Відео</span>
+                    <p>Гейміфікація відеоконтенту: шляхом вбудовування запитань та балів.</p>
+                    <a href="https://edpuzzle.com" target="_blank" class="platform-link">🔗 Відвідати сайт</a>
+                </div>
+
+                <!-- 17. Moodle/Google Classroom -->
+                <div class="platform-card">
+                    <h4><span class="platform-number">17</span> Moodle/Google Classroom</h4>
+                    <span class="platform-category">LMS</span>
+                    <p>Використання як основи, до якої додаються бейджі та інструменти гейміфікації через плагіни.</p>
+                    <a href="https://moodle.org" target="_blank" class="platform-link">🔗 Moodle</a>
+                    <a href="https://classroom.google.com" target="_blank" class="platform-link" style="margin-left: 5px;">🔗 Classroom</a>
+                </div>
+
+                <!-- 18. Knowt -->
+                <div class="platform-card">
+                    <h4><span class="platform-number">18</span> Knowt</h4>
+                    <span class="platform-category">Нотатки</span>
+                    <p>Інформативніше для перетворення нотаток у квізи та ігри.</p>
+                    <a href="https://knowt.com" target="_blank" class="platform-link">🔗 Відвідати сайт</a>
+                </div>
+
+                <!-- 19. Canva -->
+                <div class="platform-card">
+                    <h4><span class="platform-number">19</span> Canva</h4>
+                    <span class="platform-category">Дизайн</span>
+                    <p>Інструмент для створення візуальних нагород, бейджів, "грошик карт" та сертифікатів.</p>
+                    <a href="https://www.canva.com" target="_blank" class="platform-link">🔗 Відвідати сайт</a>
+                </div>
+
+                <!-- 20. Formative -->
+                <div class="platform-card">
+                    <h4><span class="platform-number">20</span> Formative</h4>
+                    <span class="platform-category">Оцінювання</span>
+                    <p>Опитування в реальному часі та миттєвий зворотний зв'язок, що як бонус-елемент.</p>
+                    <a href="https://www.formative.com" target="_blank" class="platform-link">🔗 Відвідати сайт</a>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px; padding: 20px; background: #fff3cd; border-radius: 12px; border-left: 4px solid #ffc107;">
+                <h4 style="color: #856404; margin-bottom: 10px;">💡 Порада:</h4>
+                <p style="color: #856404;">Не намагайтеся використовувати всі платформи одразу! Оберіть 2-3 інструменти, які найкраще підходять для вашого предмету та вікової групи учнів. Освойте їх добре, а потім поступово додавайте нові.</p>
+            </div>
+
+            <button class="btn-primary" onclick="completeSection('platforms')" style="margin-top: 20px;">
+                ✅ Я ознайомився/ознайомилася з цифровими платформами (+100 XP)
+            </button>
+        </div>
+
+        <!-- BUILDER PAGE -->
+        <div id="builder" class="page">
+            <h2>🔧 Конструктор власного сценарію гейміфікації</h2>
+            
+            <p style="font-size: 1.1rem; margin-bottom: 20px;">
+                Створіть власну систему гейміфікації для вашого предмету! Заповніть поля нижче, і система згенерує готовий сценарій.
+            </p>
+
+            <div class="scenario-builder">
+                <h3>Крок 1: Базова інформація</h3>
+                
+                <label for="subjectInput"><strong>Ваш предмет:</strong></label>
+                <input type="text" id="subjectInput" class="scenario-input" placeholder="Наприклад: Математика, Історія, Англійська мова...">
+                
+                <label for="topicInput"><strong>Тема уроку/модулю:</strong></label>
+                <input type="text" id="topicInput" class="scenario-input" placeholder="Наприклад: Квадратні рівняння, Друга світова війна...">
+                
+                <label for="goalInput"><strong>Мета навчання:</strong></label>
+                <textarea id="goalInput" class="scenario-input" placeholder="Що учні мають засвоїти після цього уроку/модулю?"></textarea>
+                
+                <button class="btn-primary" onclick="generateScenario()">🎮 Згенерувати сценарій гейміфікації</button>
+            </div>
+
+            <div class="scenario-output" id="scenarioOutput"></div>
+
+            <div style="margin-top: 30px; padding: 20px; background: #e3f2fd; border-radius: 12px; border-left: 4px solid #2196f3;">
+                <h4 style="color: #1565c0; margin-bottom: 10px;">💡 Поради для успішної гейміфікації:</h4>
+                <ul style="line-height: 1.8;">
+                    <li>Починайте з простих механік (бали + рівні)</li>
+                    <li>Не робіть систему занадто складною</li>
+                    <li>Балансуйте між змаганням та співпрацею</li>
+                    <li>Нагороджуйте не лише за результат, а й за зусилля</li>
+                    <li>Регулярно оновлюйте систему на основі відгуків учнів</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
